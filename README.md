@@ -1,10 +1,5 @@
 # Claude Code v2.1.88 — Source Code Analysis
 
-> **Disclaimer**: All source code in this repository is the intellectual property of **Anthropic and Claude**. This repository is provided strictly for technical research, study, and educational exchange among enthusiasts. **Commercial use is strictly prohibited.** No individual, organization, or entity may use this content for commercial purposes, profit-making activities, illegal activities, or any other unauthorized scenarios. If any content infringes upon your legal rights, intellectual property, or other interests, please contact us and we will verify and remove it immediately.
-
-> Extracted from npm package `@anthropic-ai/claude-code` version **2.1.88**.
-> The published package ships a single bundled `cli.js` (~12MB). The `src/` directory in this repo contains the **unbundled TypeScript source** extracted from the npm tarball.
-
 **Language**: **English** | [中文](README_CN.md)
 
 ---
@@ -21,8 +16,6 @@
 ---
 
 ## Deep Analysis Reports (`docs/`)
-
-Source code analysis reports derived from decompiled v2.1.88. Bilingual (EN/ZH).
 
 ```
 docs/
@@ -59,7 +52,7 @@ docs/
 > They exist only in Anthropic's internal monorepo and were dead-code-eliminated at compile time.
 > They **cannot** be recovered from `cli.js`, `sdk-tools.d.ts`, or any published artifact.
 
-### Anthropic Internal Code (~70 modules, never published)
+### Anthropic Internal Code (~70 modules, )
 
 These modules have no source files anywhere in the npm package. They are internal Anthropic infrastructure.
 
@@ -145,15 +138,13 @@ These tools have type signatures in `sdk-tools.d.ts` but their implementations w
 
 ### Text/Prompt Assets (~6 files)
 
-These are internal prompt templates and documentation, never published.
-
 <details>
 <summary>Click to expand</summary>
 
 | File | Purpose |
 |------|---------|
 | `yolo-classifier-prompts/auto_mode_system_prompt.txt` | Auto-mode system prompt for classifier |
-| `yolo-classifier-prompts/permissions_anthropic.txt` | Anthropic-internal permission prompt |
+| `yolo-classifier-prompts/permissions_anthropic.txt` |  permission prompt |
 | `yolo-classifier-prompts/permissions_external.txt` | External user permission prompt |
 | `verify/SKILL.md` | Verification skill documentation |
 | `verify/examples/cli.md` | CLI verification examples |
@@ -177,21 +168,6 @@ These are internal prompt templates and documentation, never published.
   - Returns `true` in Anthropic's internal build → code is kept in the bundle
   - Returns `false` in the published build → code is dead-code-eliminated
   - The 108 modules simply do not exist anywhere in the published artifact
-
----
-
-## Copyright & Disclaimer
-
-```
-Copyright (c) Anthropic. All rights reserved.
-
-All source code in this repository is the intellectual property of Anthropic and Claude.
-This repository is provided strictly for technical research and educational purposes.
-Commercial use is strictly prohibited.
-
-If you are the copyright owner and believe this repository infringes your rights,
-please contact the repository owner for immediate removal.
-```
 
 ---
 
@@ -796,7 +772,7 @@ src/
     └─ UPGRADE_NOTICE        → upgrade notifications
 
     RUNTIME GATES:
-    ├─ process.env.USER_TYPE === 'ant'  → Anthropic-internal features
+    ├─ process.env.USER_TYPE === 'ant'  →  features
     └─ GrowthBook feature flags         → A/B experiments at runtime
 ```
 
@@ -916,14 +892,8 @@ This source is **not directly compilable** from this repo alone:
 - Missing `tsconfig.json`, build scripts, and Bun bundler config
 - `feature()` calls are Bun compile-time intrinsics — resolved during bundling
 - `MACRO.VERSION` is injected at build time
-- `process.env.USER_TYPE === 'ant'` sections are Anthropic-internal
+- `process.env.USER_TYPE === 'ant'` sections are 
 - The compiled `cli.js` is a self-contained 12MB bundle requiring only Node.js >= 18
 - Source maps (`cli.js.map`, 60MB) map back to these source files for debugging
 
 **See [QUICKSTART.md](QUICKSTART.md) for build instructions and workarounds.**
-
----
-
-## License
-
-All source code in this repository is copyright **Anthropic and Claude**. This repository is for technical research and education only. See the original npm package for full license terms.
